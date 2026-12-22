@@ -60,12 +60,12 @@
       </a><a class="work-link" href="#page-04">
         <span class="project-name">LectureForge</span>
         <span class="subject">강의 영상 제작</span>
-        <span class="short">강사가 대본을 고쳐 승인하면 녹음을 시작하고, 중간에 멈추면 그 지점부터 이어 갑니다.</span>
+        <span class="short">강의 영상 제작이 중간에 멈춰도 이미 만든 음성은 그대로 쓰고, 멈춘 장부터 이어 갑니다.</span>
         <span class="jump" aria-hidden="true">↘</span><span class="page-no">05쪽</span>
       </a><a class="work-link" href="#page-10">
         <span class="project-name">SurveyLens</span>
         <span class="subject">고객 만족도 분석</span>
-        <span class="short">높은 만족도에 가려진 불편을 찾으려고 항공 서비스별 평가를 비교했습니다.</span>
+        <span class="short">정확도 96.66%인 모델이 놓친 143건을 살펴보고, 다른 모델은 얼마나 더 찾는지 비교했습니다.</span>
         <span class="jump" aria-hidden="true">↘</span><span class="page-no">06쪽</span>
       </a>
       </div>
@@ -172,12 +172,12 @@
         <div class="byline"><span class="eyebrow">LectureForge</span><span>강의 영상 제작</span></div>
         <div class="links"><a class="out" href="https://ai-instructor-agent.vercel.app/" target="_blank" rel="noopener noreferrer">서비스 보기</a></div>
       </header>
-      <h2 id="instructor-title">강의 녹음이 끊겨도 멈춘 장부터 이어 갈 수 있게 했습니다</h2>
+      <h2 id="instructor-title">두 번째 장에서 멈춰도 첫 장의 음성은 그대로 씁니다</h2>
       <div class="overview">
         <div class="what">
-          <p class="intro">강의를 영상으로 만든 뒤에야 잘못 읽은 용어를 발견하면 대본부터 음성까지 다시 손봐야 합니다.<br>강사가 교안과 대본을 페이지별로 읽고, 고친 문장으로 영상을 만들 수 있게 했습니다.</p>
+          <p class="intro">PDF 교안을 강의 영상으로 만드는 서비스를 개발했습니다.<br>두 장짜리 교안으로 두 번째 장의 음성 합성에 실패하는 상황을 재현했습니다.<br>이때 처음부터 다시 만들면 이미 완성한 첫 장의 음성에도 시간과 비용이 한 번 더 듭니다.</p>
           <h3>제가 맡은 일</h3>
-          <p>팀에서는 회의 내용을 기록하고 발표 자료를 분석했습니다.<br>이후 PDF 미리보기와 대본 편집 화면을 만들고, 승인부터 음성 합성, 영상 다운로드와 삭제까지 연결했습니다.</p>
+          <p>KT 에이블스쿨 팀 프로젝트에서 회의 내용을 기록하고 발표 자료를 분석했습니다.<br>이후 개인 프로젝트로 확장하면서 교안 미리보기와 대본 편집 화면을 만들고, 중단된 작업을 이어서 영상으로 완성하는 기능을 구현했습니다.</p>
           <p class="tech">Next.js, FastAPI, LangGraph, OpenAI, FFmpeg</p>
         </div>
         <figure>
@@ -185,23 +185,23 @@
             <img width="1280" height="900" src="assets/instructor.png" alt="LectureForge의 PDF 교안 업로드, 예제 불러오기와 미리보기 화면">
             <span class="zoom" aria-hidden="true">＋</span>
           </button>
-          <figcaption>예제 교안 3쪽을 불러오거나 텍스트가 있는 PDF 1~4쪽을 올릴 수 있습니다.</figcaption>
+          <figcaption>기본 예제 대신 직접 준비한 PDF 교안을 올릴 수도 있습니다.</figcaption>
         </figure>
       </div>
       <div class="deep">
         <div class="narrative">
-          <section><h3>녹음 직전에 대본을 고칠 수 있게 했습니다</h3><p>교안과 대본의 내용이 일치해도 강사가 강조하고 싶은 부분은 다를 수 있습니다.<br>강사가 교안과 대본을 한 장씩 비교하고, 표현을 고친 뒤 녹음을 시작할 수 있도록 편집 화면에서 승인을 기다리게 했습니다.</p></section>
-          <section><h3>두 번째 쪽에서 멈추면 거기서 이어 갑니다</h3><p>대본과 음성을 한 장씩 저장하고, 다시 시작할 때 내용이 그대로이고 파일이 온전한 경우에만 재사용했습니다.<br>두 번째 장에서 일부러 오류를 냈을 때 첫 장의 음성을 다시 만들지 않고 이어지는지 확인했습니다.</p></section>
+          <section><h3>한 장을 마칠 때마다 결과를 저장했습니다</h3><p>작업 기록에 ‘실패’만 남으면 첫 장의 음성이 완성됐는지 알 수 없습니다.<br>대본과 음성 파일을 한 장씩 따로 저장했습니다. 음성은 임시 파일에 먼저 쓰고, 생성이 끝난 뒤에만 완성된 파일로 옮겼습니다.</p></section>
+          <section><h3>다시 쓸 수 있는 음성인지 확인했습니다</h3><p>같은 첫 장이라도 강사가 대본을 고쳤다면 이전 음성을 쓰면 안 됩니다.<br>대본과 음성 설정이 같고 저장한 파일에도 변화가 없는 경우에만 이전 음성을 다시 썼습니다.</p></section>
         </div>
         <section class="proof">
-          <h3>대본 편집부터 영상 삭제까지 확인한 과정</h3>
-          <dl class="outcomes"><div><dt>승인 전</dt><dd>음성 생성 요청 0회.<br>승인 후에는 고친 문장을 음성으로 전달</dd></div><div><dt>제작 확인</dt><dd>예제 PDF 3쪽으로 영상 제작을 시험하는 데 42.98초 소요</dd></div><div><dt>완성 영상</dt><dd>약 2분 17초 길이의 MP4를 내려받고, 작업 삭제 후 다시 열 수 없는지 확인</dd></div></dl>
-          <p>한 번의 테스트에서 측정한 시간입니다.<br>프로그램이 자동으로 승인했으므로 강사가 대본을 읽는 시간은 포함하지 않았습니다.</p>
+          <h3>작업을 재개한 뒤 다시 요청한 횟수</h3>
+          <dl class="outcomes"><div><dt>0회</dt><dd>두 장 모두 승인한 대본을 불러와 AI에 작성과 검토를 다시 맡길 필요가 없었습니다.</dd></div><div><dt>0회</dt><dd>첫 장의 음성은 저장해 둔 파일을 사용했습니다.</dd></div><div><dt>1회</dt><dd>두 번째 장의 음성만 새로 만들어 두 장을 하나의 MP4로 합쳤습니다.</dd></div></dl>
+          <p>AI 호출에는 모의 응답을 썼습니다. FFmpeg로 만든 MP4를 내려받아 영상과 음성이 모두 들어 있는지 확인했습니다.</p>
         </section>
       </div>
       <div class="lesson">
-        <section><h3>AI 활용</h3><p>한 AI 에이전트가 교안을 읽고 강의 대본을 쓰면, 다른 에이전트가 원문과 대조해 교안에 없는 설명을 찾아냈습니다.<br>강사가 검토하고 승인한 대본만 AI 음성으로 바꿨습니다.</p></section>
-        <section><h3>프로젝트 회고</h3><p>처음에는 완성된 영상을 보며 소리와 화면이 잘 맞는지 확인했습니다.<br>그런데 영상만 봐서는 녹음이 끊겼을 때 강사가 같은 일을 두 번 해야 하는지 알 수 없었습니다.<br>그래서 두 번째 장에서 일부러 녹음을 멈추고, 첫 장을 다시 녹음하지 않고도 영상을 완성할 수 있는지 확인했습니다.</p></section>
+        <section><h3>AI 활용</h3><p>AI가 교안을 읽고 작성한 대본을 강사가 고쳐 승인하면 그 문장으로 음성을 만듭니다.<br>재개할 때도 승인한 문장을 불러와 강사가 고친 표현이 그대로 남게 했습니다.</p></section>
+        <section><h3>프로젝트 회고</h3><p>완성된 영상을 재생해 봐도 첫 장을 두 번 만들었는지는 알 수 없었습니다.<br>그래서 작업을 재개한 뒤 음성 합성 요청 기록과 첫 장 파일의 내용, 수정 시각까지 확인했습니다.</p></section>
       </div>
       <div class="folio"><span>서승준</span><span>LectureForge &nbsp; / &nbsp; 05 &nbsp;–&nbsp; 07</span></div>
     </div>
@@ -212,12 +212,12 @@
         <div class="byline"><span class="eyebrow">SurveyLens</span><span>고객 만족도 분석</span></div>
         <div class="links"><a class="out" href="https://ai-survey-insight-agen-html-is-a-programming-languages-projects.vercel.app/" target="_blank" rel="noopener noreferrer">서비스 보기</a></div>
       </header>
-      <h2 id="survey-title">전체 만족도 89.7%에 가려진 차이를 찾았습니다</h2>
+      <h2 id="survey-title">정확도 96.66%인 모델도 143건을 놓쳤습니다</h2>
       <div class="overview">
         <div class="what">
-          <p class="intro">항공사 설문에 응답한 19,278명 중 17,293명(89.7%)이 만족한다고 답했습니다.<br>나머지 1,985명은 중립이나 불만족을 선택했습니다.<br>두 집단의 평가가 어디에서 가장 크게 갈렸는지 서비스별 평균 점수를 비교했습니다.</p>
+          <p class="intro">항공사 설문으로 승객의 만족 여부를 예측했습니다.<br>랜덤 포레스트의 정확도는 96.66%였습니다. 예측 결과를 실제 응답과 대조해 보니 놓친 응답이 있었습니다.<br>‘중립 또는 불만족’을 고른 596건 중 143건을 ‘만족’으로 잘못 분류했습니다.</p>
           <h3>제가 맡은 일</h3>
-          <p>팀에서는 설문 분석 결과를 발표했습니다.<br>이후 설문 파일을 올리면 항목별 점수 차이와 예측 결과를 비교하고, 분석 내용에 대해 AI에 질문할 수 있는 웹 서비스를 만들었습니다.</p>
+          <p>KT 에이블스쿨 팀 프로젝트에서는 분석 결과를 발표했습니다.<br>이후 개인 프로젝트에서 원본 설문으로 모델을 다시 평가했습니다. 웹 화면에서는 판단 기준을 바꿀 때 놓친 응답과 오경보가 어떻게 달라지는지 비교할 수 있게 했습니다.</p>
           <p class="tech">Next.js, Python, FastAPI, pandas, scikit-learn, OpenAI</p>
         </div>
         <figure>
@@ -225,23 +225,23 @@
             <img width="1280" height="900" src="assets/survey.png" alt="SurveyLens에서 설문 파일을 올리거나 항공사 설문 예제를 선택하는 화면">
             <span class="zoom" aria-hidden="true">＋</span>
           </button>
-          <figcaption>설문 파일을 올리거나 원본에서 뽑은 체험용 표본 800건으로 시작합니다.</figcaption>
+          <figcaption>화면의 체험용 표본은 800건입니다. 아래 평가는 원본 설문 19,278건을 사용했습니다.</figcaption>
         </figure>
       </div>
       <div class="deep">
         <div class="narrative">
-          <section><h3>온라인 탑승 수속에서 큰 차이가 보였습니다</h3><p>중립 또는 불만족을 고른 승객은 만족한 승객보다 온라인 탑승 수속에 평균 1.42점 낮은 점수를 줬습니다.<br>기내 영화나 와이파이보다 차이가 컸습니다.<br>이 결과를 바탕으로 탑승 수속을 우선 점검할 항목으로 꼽았습니다.</p></section>
-          <section><h3>열에 아홉을 맞혀도 놓치는 사람이 있습니다</h3><p>예측 결과를 확인하기 위해 설문 5,784건을 따로 남겨 뒀습니다.<br>모든 승객이 만족했다고 짐작해도 약 90%를 맞힙니다.<br>그러면 중립이나 불만족을 고른 596명을 전부 놓칩니다.<br>그래서 두 예측 방법을 비교할 때 이 596명 중 몇 명을 찾아냈는지도 함께 확인했습니다.</p></section>
+          <section><h3>모두 ‘만족’으로 예측해 봤습니다</h3><p>교육용 설문 19,278건 중 17,293건이 ‘만족’이었습니다.<br>평가용으로 남겨 둔 5,784건을 모두 ‘만족’으로 분류해도 정확도는 89.70%였습니다. 정작 찾으려던 596건은 한 건도 찾지 못했습니다.</p></section>
+          <section><h3>두 가지 실수를 나눠서 셌습니다</h3><p>‘중립 또는 불만족’을 ‘만족’으로 분류한 경우는 놓친 응답으로 셌습니다. 반대로 ‘만족’을 ‘중립 또는 불만족’으로 분류한 경우는 오경보로 셌습니다.<br>로지스틱 회귀는 랜덤 포레스트보다 67건을 더 찾아냈지만, 오경보도 711건 더 많았습니다.</p></section>
         </div>
         <section class="proof">
-          <h3>중립 또는 불만족을 고른 승객이 더 낮게 준 점수</h3>
-          <dl class="outcomes"><div><dt>1.42점</dt><dd>온라인 탑승 수속</dd></div><div><dt>1.11점</dt><dd>기내 영화와 음악 등 즐길 거리</dd></div><div><dt>1.00점</dt><dd>기내 와이파이</dd></div></dl>
-          <p>만족한 승객과 비교한 항목별 평균 점수 차이입니다.<br>이 차이만으로 불만의 원인을 확정할 수는 없습니다.</p>
+          <h3>중립 또는 불만족 596건 중 놓친 건수</h3>
+          <dl class="outcomes"><div><dt>596건</dt><dd>모두 ‘만족’으로 예측<br>정확도 89.70%, 오경보 0건</dd></div><div><dt>143건</dt><dd>랜덤 포레스트<br>정확도 96.66%, 오경보 50건</dd></div><div><dt>76건</dt><dd>로지스틱 회귀<br>정확도 85.53%, 오경보 761건</dd></div></dl>
+          <p>세 방법 모두 학습에 쓰지 않은 같은 설문 5,784건으로 비교했습니다.</p>
         </section>
       </div>
       <div class="lesson">
-        <section><h3>AI 활용</h3><p>두 모델에 승객의 항목별 점수를 주고 전반적인 만족도를 예측하게 했습니다.<br>중립 또는 불만족 응답 596건 중 로지스틱 회귀는 520건, 랜덤 포레스트는 453건을 찾아냈습니다.<br>GPT에는 집계 결과만 전달해 담당자가 물어본 항목의 점수 차이를 풀어 설명하게 했습니다.</p></section>
-        <section><h3>프로젝트 회고</h3><p>처음에는 정답률이 96.7%인 랜덤 포레스트가 더 낫다고 생각했습니다.<br>그런데 중립이나 불만족을 고른 승객을 67명 더 찾아낸 건 다른 모델이었습니다.<br>서비스에 아쉬움을 느낀 승객을 찾으려고 시작한 분석이었는데, 저도 모르게 전체 정답률에만 눈이 갔습니다.</p></section>
+        <section><h3>AI 활용</h3><p>두 모델은 같은 설문 13,494건으로 학습했습니다. 로지스틱 회귀를 학습시킬 때는 비중이 작은 ‘중립 또는 불만족’ 응답에 더 큰 가중치를 줬습니다.<br>GPT에는 집계 결과만 전달해 수치의 의미를 설명하게 했습니다.</p></section>
+        <section><h3>프로젝트 회고</h3><p>놓친 응답이 적다고 무조건 더 나은 모델은 아니었습니다.<br>모델이 골라낸 설문을 모두 검토한다면 담당자가 읽어야 할 설문은 503건에서 1,281건으로 늘어납니다. 이제는 모델을 고를 때 놓쳐서는 안 될 응답과 실제로 검토할 수 있는 건수를 함께 따집니다.</p></section>
       </div>
       <div class="folio"><span>서승준</span><span>SurveyLens &nbsp; / &nbsp; 06 &nbsp;–&nbsp; 07</span></div>
     </div>
@@ -256,7 +256,7 @@
       </div>
       <div class="study"><p><strong>KT AIVLE School 10기</strong> AI 트랙에서 데이터 분석과 AI 서비스 개발을 배우고 있습니다.</p><p><strong>정보처리기사</strong> 취득</p></div>
       <footer id="page-17">
-        <div><h3>프로젝트마다 마주한 문제를 하나씩 해결해 왔습니다.</h3><p>강의 녹음이 두 번째 장에서 끊겼을 때, 강사의 입장에서 생각해 봤습니다.<br>이미 녹음한 첫 장을 다시 만들 필요가 없도록, 멈춘 장부터 이어서 영상을 완성할 수 있게 고쳤습니다.<br>이렇게 문제를 하나씩 풀어 가며 사용자가 처음 하려던 일을 끝까지 마칠 수 있어야 비로소 문제가 해결된다는 걸 배웠습니다.</p><p class="aspiration">앞으로는 사용자의 눈높이에서 불편을 발견하고 해결하는 개발자로 성장하고 싶습니다.</p></div>
+        <div><h3>프로젝트마다 마주한 문제를 하나씩 해결해 왔습니다.</h3><p>강의 영상을 만들 때는 두 번째 장에서 일부러 오류를 내고 첫 장의 음성이 그대로 남는지 확인했습니다.<br>설문 분석에서는 정확도 96.66%라는 숫자 뒤에 어떤 응답이 빠졌는지 실제 응답과 대조했습니다.<br>두 경험을 통해 결과가 좋아 보여도 사용자가 다시 해야 할 일이 남아 있는지 살피는 습관을 들였습니다.</p><p class="aspiration">앞으로는 사용자의 눈높이에서 불편을 발견하고 해결하는 개발자로 성장하고 싶습니다.</p></div>
         <div class="links"><a class="out" href="https://github.com/HTML-is-a-programming-language" target="_blank" rel="noopener noreferrer">GitHub</a><a class="out" href="https://velog.io/@dev_alchemist/posts" target="_blank" rel="noopener noreferrer">기술 블로그</a><a class="to-top" href="#top">처음으로 ↑</a></div>
       </footer>
       <div class="folio"><span>서승준</span><span>협업과 기술 &nbsp; / &nbsp; 07 &nbsp;–&nbsp; 07</span></div>
